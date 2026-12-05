@@ -30,6 +30,18 @@
 
 ## 🟢 最近更新
 
+**headless 的推理强度默认是 `high`，不是 `low`** —— 桌面 profile 里写了 low，CLI 不会继承。
+同样的问题，headless 的 token 能贵一倍。改法是在 headless 的 `cordis.patch.yml` 里显式钉 `reasoningEffort: low`。
+
+→ **[docs/DSH-headless-reasoning-effort.md](docs/DSH-headless-reasoning-effort.md)**
+
+| 关键字段 | 位置 |
+|---|---|
+| `reasoningEffort: low` | `agent-default-model` 的 `config` 里 |
+| 验证方法 | 解压 `session.v4.jsonl.zstd`，搜实际请求头 |
+
+---
+
 **FreeHand vs DSH 两轮真实项目横评** —— 不用公开 benchmark，拿自己项目里的真缺陷做对照。两边跑同一个 `deepseek-flash`，同提示词、同基线。
 
 **⇒ 结论：差距来自 harness 的上下文预算，不是模型。** FreeHand 快而省（便宜 2.2–2.7 倍），DSH 慢而全（防御、文档、测试护栏更完整）。FreeHand 目前是研究预览，只有单一 bash 工具，没有浏览器/ MCP / 多工具集。
@@ -392,6 +404,7 @@ dsh --version                                                                   
 | 文档 | 内容 |
 |---|---|
 | [DeepSeek-toolkit-API-tests](docs/DeepSeek-toolkit-API-tests.md) | 11 项接口逐条实测 + curl 示例 + 官方链接 |
+| [**DSH headless 的推理强度**](docs/DSH-headless-reasoning-effort.md) | 默认 `high` 不是 `low`：桌面 profile 的配置传不到 CLI。含关键字段、改法、以及从会话记录核验实际值的脚本 |
 | [**FreeHand vs DSH 两轮真实项目横评**](docs/FreeHand-vs-DSH.md) | **用自己项目的真缺陷做对照组**：两题两跑，模型、提示词、基线全同。结论是差距来自 harness 的上下文预算而非模型；附口径对齐纪律与六个踩坑 |
 | [DSH-思维链中文配置记录](docs/DSH-思维链中文配置记录.md) | 让模型思考链输出中文的配置 |
 | [DSH思维链中文化-复用步骤](docs/DSH思维链中文化-复用步骤.md) | 上述配置的可复用步骤 |
