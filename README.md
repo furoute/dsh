@@ -28,13 +28,13 @@
 
 ---
 
-## 🟢 最近更新（2026-12-05）
+## 🟢 最近更新
 
 **FreeHand vs DSH 两轮真实项目横评** —— 不用公开 benchmark，拿自己项目里的真缺陷做对照。两边跑同一个 `deepseek-flash`，同提示词、同基线。
 
 **⇒ 结论：差距来自 harness 的上下文预算，不是模型。** FreeHand 快而省（便宜 2.2–2.7 倍），DSH 慢而全（防御、文档、测试护栏更完整）。FreeHand 目前是研究预览，只有单一 bash 工具，没有浏览器/ MCP / 多工具集。
 
-→ **[docs/FreeHand-vs-DSH-两轮真实项目横评-20261205.md](docs/FreeHand-vs-DSH-两轮真实项目横评-20261205.md)**
+→ **[docs/FreeHand-vs-DSH.md](docs/FreeHand-vs-DSH.md)**
 
 | 题 | FreeHand | DSH |
 |---|---|---|
@@ -45,7 +45,7 @@
 
 ---
 
-## 🔵 最近更新（2026-11-14）
+## 🔵 最近更新
 
 **DeepSeek 发布「全家桶应用 API」**，11 项能力逐项实测全部通过 —— 每项带可直接复制的 `curl` 和请求字段。现有配置零改动。
 
@@ -69,7 +69,7 @@
 
 ---
 
-## 🔴 最近更新（2026-11-12）
+## 🔴 最近更新
 
 **2026-11-12** · 桌面版自动更新「装完就退、版本没变」—— 根因是安装目录被句柄占用（`MoveFileExW` / error 32），更新回滚。判据看 `installer-logs`。→ [实践 Issues #4](#issue-4--桌面版自动更新装完就退版本没变2026-11-12) · [完整实录](docs/DSH-0.2.2-rc.2-桌面版自动更新失败与手动替换.md)
 
@@ -392,7 +392,7 @@ dsh --version                                                                   
 | 文档 | 内容 |
 |---|---|
 | [DeepSeek-toolkit-API-tests](docs/DeepSeek-toolkit-API-tests.md) | 11 项接口逐条实测 + curl 示例 + 官方链接 |
-| [**FreeHand vs DSH 两轮真实项目横评**](docs/FreeHand-vs-DSH-两轮真实项目横评-20261205.md) | **用自己项目的真缺陷做对照组**：两题两跑，模型、提示词、基线全同。结论是差距来自 harness 的上下文预算而非模型；附口径对齐纪律与六个踩坑 |
+| [**FreeHand vs DSH 两轮真实项目横评**](docs/FreeHand-vs-DSH.md) | **用自己项目的真缺陷做对照组**：两题两跑，模型、提示词、基线全同。结论是差距来自 harness 的上下文预算而非模型；附口径对齐纪律与六个踩坑 |
 | [DSH-思维链中文配置记录](docs/DSH-思维链中文配置记录.md) | 让模型思考链输出中文的配置 |
 | [DSH思维链中文化-复用步骤](docs/DSH思维链中文化-复用步骤.md) | 上述配置的可复用步骤 |
 | [DSH-启用run_code-PTC模式-操作手册](docs/DSH-启用run_code-PTC模式-操作手册.md) | PTC 模式启用全过程 |
