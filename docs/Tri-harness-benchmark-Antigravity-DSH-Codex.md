@@ -168,7 +168,7 @@ permission that headless mode cannot prompt for, so it was auto-denied
 
 ## 六、怎么调用（可复用）
 
-**⇒ 台式机上建了个封装：`C:\Users\Tian_Tian\AppData\Local\agy-cli.ps1`**
+**⇒ 台式机上建了个封装：`%LOCALAPPDATA%\agy-cli.ps1`**
 
 ```powershell
 -Prompt   提示词
