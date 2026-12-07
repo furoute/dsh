@@ -30,7 +30,20 @@
 
 ## 🟢 最近更新
 
-**三方横评：Antigravity vs DSH vs Codex** —— 同一道题、同一基线、同一 selftest、同样 low 推理强度。
+**三大 Agent 框架横评（独立页面）** —— Codex / DSH / Antigravity 的长期对照表：推理强度能不能真调下来、同一道题的改动量与自测意识、成本结构、Antigravity 的三个坑。
+
+→ **[docs/Agent-harness-comparison-Codex-DSH-Antigravity.md](docs/Agent-harness-comparison-Codex-DSH-Antigravity.md)**
+
+| | Antigravity | DSH | Codex |
+|---|---|---|---|
+| 代码改动 | +25/−6 | +80/−10 | +45/−9 |
+| 自测意识 | ★★ | ★★★★★ | ★★ |
+| 成本效率 | ★★ | ★★★ | ★★★★★ |
+| 可被 ACP 调度 | ⚠️ 条款禁止 | ✅ | ✅ |
+
+---
+
+**三方横评：Antigravity vs DSH vs Codex（单次实验记录）** —— 同一道题、同一基线、同一 selftest、同样 low 推理强度。
 结论：三家都过线（82/0），差在 harness 让不让模型"多走一步"。DSH 写了 25 项自测 + 取舍说明；Codex 改动最小最精细；Antigravity 代码改对但报告被 5 分钟 print 超时截断。
 
 → **[docs/Tri-harness-benchmark-Antigravity-DSH-Codex.md](docs/Tri-harness-benchmark-Antigravity-DSH-Codex.md)**
@@ -417,6 +430,7 @@ dsh --version                                                                   
 | 文档 | 内容 |
 |---|---|
 | [DeepSeek-toolkit-API-tests](docs/DeepSeek-toolkit-API-tests.md) | 11 项接口逐条实测 + curl 示例 + 官方链接 |
+| [**三大 Agent 框架横评（长期维护）**](docs/Agent-harness-comparison-Codex-DSH-Antigravity.md) | Codex / DSH / Antigravity 对照表：推理强度实测、改动量与自测意识、成本结构、使用边界 |
 | [**三方横评：Antigravity vs DSH vs Codex**](docs/Tri-harness-benchmark-Antigravity-DSH-Codex.md) | 同一道 ACP-lite 真缺口题，三家隔离副本。含 agy 远程调用的三个坑与可复用封装 |
 | [**DSH headless 的推理强度**](docs/DSH-headless-reasoning-effort.md) | 默认 `high` 不是 `low`：桌面 profile 的配置传不到 CLI。含关键字段、改法、以及从会话记录核验实际值的脚本 |
 | [**FreeHand vs DSH 两轮真实项目横评**](docs/FreeHand-vs-DSH.md) | **用自己项目的真缺陷做对照组**：两题两跑，模型、提示词、基线全同。结论是差距来自 harness 的上下文预算而非模型；附口径对齐纪律与六个踩坑 |
