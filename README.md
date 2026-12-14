@@ -30,6 +30,29 @@
 
 ## 🟢 最近更新
 
+**2026-12-14｜DSH 升级 `0.3.0-rc.1`，7 个插件全部对齐**
+宿主从 `0.2.2-rc.5` 自动升到 `0.3.0-rc.1` 后，headless profile 里的 7 个插件因版本不符被启动时拒绝加载（`it stays installed but profile startup denies it`）。逐一排查后：6 个直接升到 `0.3.0-rc.1`；第 7 个 `dsh-tool-office` 在 npm 上没有 0.3.0 版本，**根因是它已改名 `dsh-tool-document`**，换包即解决，无需版本豁免。
+
+| 项目 | 改前 | 改后 |
+|---|---|---|
+| `dsh-mcp-client` | 0.2.2-rc.5 | 0.3.0-rc.1 |
+| `dsh-office-kit` | 0.2.2-rc.5 | 0.3.0-rc.1 |
+| `dsh-skill-office` | 0.2.2-rc.5 | 0.3.0-rc.1 |
+| `dsh-subagent-codex` | 0.2.2-rc.5 | 0.3.0-rc.1 |
+| `dsh-time-context` | 0.2.2-rc.5 | 0.3.0-rc.1 |
+| `dsh-tool-workspace-dependencies` | 0.2.2-rc.5 | 0.3.0-rc.1 |
+| `dsh-tool-office` → **`dsh-tool-document`** | 0.2.2-rc.5 | 0.3.0-rc.1 |
+
+**三处改动**：`package.json` 换依赖、`cordis.patch.yml` 里插件项 `id: tool-office` → `tool-document`、`compatibility.json` 清空（换包后不需要豁免）。三份原件都留 `.bak-1214-before-tool-document`。
+
+**验证**：依赖树 7 包全 `0.3.0-rc.1` 无警告；端到端实测 `document_render` 渲染 docx 第一页 **SUCCESS**。
+
+**桌面版不用动**：`dsh-web-app@0.3.0-rc.1` 内置的就是 kit / skill / tool-document 三件套，与 headless 天然对齐。
+
+**教训**：插件被拒载时先查 npm 有没有新版本，再查**是不是改名了**——`allow-version` 豁免是最后手段，不是第一选择。
+
+---
+
 **三大 Agent 框架横评（独立页面）** —— Codex / DSH / Antigravity 的长期对照表：推理强度能不能真调下来、同一道题的改动量与自测意识、成本结构、Antigravity 的三个坑。
 
 → **[docs/Agent-harness-comparison-Codex-DSH-Antigravity.md](docs/Agent-harness-comparison-Codex-DSH-Antigravity.md)**
