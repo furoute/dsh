@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 const name = "dsh-billing";
 
 /** Cordis services this plugin needs to activate. */
-const inject = ["webServer", "timer", "subprocess"];
+const inject = ["webServer", "subprocess", "std:timer"];
 
 // 代理：用于访问 platform.deepseek.com。
 // 不再硬编码本机端口——优先环境变量，其次 config.json 的 proxy 字段，最后直连。
@@ -142,7 +142,7 @@ function apply(ctx) {
   });
 
   // Keep warm every minute.
-  ctx.timer.interval(() => {
+  ctx.interval(() => {
     ensureFresh(ctx).then(() => {}, () => {});
   }, 60000);
 }
