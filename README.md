@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![secret-scan](https://github.com/furoute/dsh/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/furoute/dsh/actions/workflows/secret-scan.yml)
-[![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.2-4a9eff)](https://github.com/deepseek-ai)
+[![DSH](https://img.shields.io/badge/DSH-0.4.0--alpha.2-4a9eff)](https://github.com/deepseek-ai)
 
 > 基于 **DeepSeek Harness (DSH)** 桌面版的个人扩展集合：客户端插件、会话工具，
 > 以及踩坑与调优沉淀的中文实践文档。
@@ -18,7 +18,7 @@
 - [特性](#特性)
 - [插件一览](#插件一览)
 - [快速开始](#快速开始)
-- [实践 Issues（已修复）](#实践-issues我们踩过并已修复的) —— 已归置 4 条：升级启动失败、CLI 凭证、资源管理器打开、自动更新回滚
+- [实践 Issues（已修复）](#实践-issues我们踩过并已修复的) —— 已归置 5 条：升级启动失败、CLI 凭证、资源管理器打开、自动更新回滚、0.4.0 插件失配
 - [工具一览](#工具一览)
 - [文档一览](#文档一览)
 - [兼容性](#兼容性)
@@ -29,6 +29,22 @@
 ---
 
 ## 🟢 最近更新
+
+**2026-12-26｜DSH 升级 `0.4.0-alpha.2`：CLI 插件对齐、桌面插件恢复**
+
+宿主升到 `0.4.0-alpha.2` 后，headless profile 的 10 个官方插件仍停在 `0.4.0-alpha.1`（8 个被启动检查拒载）；桌面 profile 还固定着 5 个 `0.2.1-rc.2` 的官方依赖，`dsh-subagent-codex` 被禁用；本机自研插件 `dsh-billing` 因 Cordis 的 `timer` 服务改名为 `std:timer` 卡在 `pending`。
+
+| 位置 | 改动 | 验证 |
+|---|---|---|
+| headless profile | 10 个官方插件升到 `0.4.0-alpha.2`，配置不动 | 无兼容性警告；CUA + Office 实测通过 |
+| desktop profile | `client-ui-primitives` / `launch-environment` / `llm` / `subagent-codex` / `timeout` 升到 `0.4.0-alpha.2`，`schemastery` 升 `3.20.2-alpha.4` | `subagent-codex` 重新启用，状态 `active` |
+| 自研 `dsh-billing` | `inject` 改为 `std:timer`，`ctx.timer.interval` → `ctx.interval` | 插件恢复 `active`，余额/消费重新显示 |
+
+→ 完整记录：**[docs/DSH-0.4.0-alpha.2-升级与插件适配.md](docs/DSH-0.4.0-alpha.2-升级与插件适配.md)**
+
+**教训**：宿主升级不会自动升级 profile 里钉住的插件；`enabled=true` 但 `fiberPhase=pending` 时，先查插件 `inject` 的宿主服务名是否随版本改名。
+
+---
 
 **2026-12-14｜DSH 升级 `0.3.0-rc.1`，7 个插件全部对齐**
 宿主从 `0.2.2-rc.5` 自动升到 `0.3.0-rc.1` 后，headless profile 里的 7 个插件因版本不符被启动时拒绝加载（`it stays installed but profile startup denies it`）。逐一排查后：6 个直接升到 `0.3.0-rc.1`；第 7 个 `dsh-tool-office` 在 npm 上没有 0.3.0 版本，**根因是它已改名 `dsh-tool-document`**，换包即解决，无需版本豁免。
@@ -173,7 +189,7 @@
 - **纯本地运行** —— 插件在宿主 / 浏览器两端注入，无独立服务；全部外联端点见 [网络与外联](#网络与外联)。
 - **中文实践文档** —— 每条经验都附排障过程与验证方法，不转述官方公告。
 - **三道密钥闸门** —— 自研审计脚本 + gitleaks CI + 外部独立复核，实现互相独立。
-- **持续跟进升级** —— 随 DSH 桌面版迭代同步验证（当前基线 `0.2.1-rc.2`）。
+- **持续跟进升级** —— 随 DSH 桌面版迭代同步验证（当前基线 `0.4.0-alpha.2`）。
 
 ---
 
@@ -432,6 +448,18 @@ dsh --version                                                                   
 
 📄 完整实录（含五条弯路清单与判据）：**[docs/DSH-0.2.2-rc.2-桌面版自动更新失败与手动替换.md](docs/DSH-0.2.2-rc.2-桌面版自动更新失败与手动替换.md)**
 
+### Issue #5 · 升级 `0.4.0-alpha.2` 后 CLI 插件被拒载、桌面插件失效（2026-12-26）
+
+**现象**：宿主已升到 `0.4.0-alpha.2`，但 headless 的 10 个插件仍在 `0.4.0-alpha.1`（8 个被拒载）；桌面版里 `subagent-codex` 不可用，自研 `dsh-billing` 余额栏显示占位符。
+
+**原因与修法**：
+
+1. headless profile 的 10 个包统一升到 `0.4.0-alpha.2`（`dsh plugin --profile headless add ...`），`cordis.patch.yml` 不动。
+2. 桌面 profile 的旧固定依赖（`dsh-client-ui-primitives`、`dsh-launch-environment`、`dsh-llm`、`dsh-subagent-codex`、`dsh-timeout`）升到 `0.4.0-alpha.2`，`schemastery` 升到 `3.20.2-alpha.4`，然后重新启用 `subagent-codex`。
+3. DSH 0.4.0 的 Cordis timer 服务从 `timer` 改名为 `std:timer`，方法 mixin 到 `ctx`：`dsh-billing` 的 `inject` 改为 `["webServer", "subprocess", "std:timer"]`，`ctx.timer.interval(...)` 改为 `ctx.interval(...)`，重载后恢复 `active`。
+
+📄 完整记录：**[docs/DSH-0.4.0-alpha.2-升级与插件适配.md](docs/DSH-0.4.0-alpha.2-升级与插件适配.md)**
+
 ---
 
 ## 工具一览
@@ -466,6 +494,7 @@ dsh --version                                                                   
 | [DSH-快速升级手册](docs/DSH-快速升级手册.md) | 版本升级流程 |
 | [DSH-0.2.1-rc.2-升级事故与DSH_TOOLS_MODE排障](docs/DSH-0.2.1-rc.2-升级事故与DSH_TOOLS_MODE排障.md) | 升级后启动失败的真因：环境变量 `DSH_TOOLS_MODE=both`（含弯路清单）|
 | [DSH-0.2.2-rc.1-升级事故与插件恢复](docs/DSH-0.2.2-rc.1-升级事故与插件恢复.md) | 升级后启动失败：`tools.mode` 与 `llm-deepseek-account.models` 双双废弃；含插件恢复与弯路清单 |
+| [DSH-0.4.0-alpha.2-升级与插件适配](docs/DSH-0.4.0-alpha.2-升级与插件适配.md) | 宿主 0.4.0-alpha.2：headless 插件对齐、桌面旧依赖升级、`dsh-billing` 的 `std:timer` 适配 |
 | [DSH-Superagent Ubuntu 部署与实测](docs/DSH-Superagent-Ubuntu-deployment-and-tests.md) | 固定文件名。部署 → GitHub / 飞书两条通道 → 四个实测案例 → 结论。更新日期见「最近更新」（截至 11-10） |
 | [Agent产物归类方法](docs/Agent产物归类方法.md) | Agent 产物组织思路 |
 | [dsh-security-architecture.svg](docs/dsh-security-architecture.svg) | 安全架构图 |
@@ -493,8 +522,9 @@ DSH 常部署在 DHCP 的机器上（笔记本、台式机 IP 每次开机都可
 
 | 组件 | 版本 | 状态 |
 |---|---|---|
-| DSH 桌面版 | `0.2.1-rc.2` | ✅ 当前验证基线（全部插件与文档按此版本验证） |
-| DSH 桌面版 | `0.2.0-rc.2` | ⚠️ 部分验证（「资源管理器」修复官方已内置；新插件以 `0.2.1` 为准） |
+| DSH 桌面版 | `0.4.0-alpha.2` | ✅ 当前验证基线（headless/桌面插件已对齐，`dsh-billing` 已适配 `std:timer`） |
+| DSH 桌面版 | `0.2.1-rc.2` | 历史验证基线（旧版 `timer` 服务、旧插件依赖） |
+| DSH 桌面版 | `0.2.0-rc.2` | 历史版本（「资源管理器」修复官方已内置） |
 | cordis | `^4.0.1` | 插件客户端注入协议要求 |
 | React | 18 | 由 DSH 宿主提供，无需单独安装 |
 
